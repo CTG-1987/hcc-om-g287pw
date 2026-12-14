@@ -51,7 +51,7 @@ var mobile=window.matchMedia("(max-width:800px)");
 function color(k){return (S[k]||{}).color||"#000";}
 function recOf(id){return RECS[id]||{status:DEFAULT,notes:[],status_history:[]};}
 function statusOf(id){return (RECS[id]&&RECS[id].status)||DEFAULT;}
-var SHORT={not_contacted:"Not contacted",contacted_open:"Open",christian:"Christian",hcc_member:"Member",not_interested:"Declined",do_not_trespass:"Do not trespass"};
+var SHORT={not_contacted:"Not contacted",contacted_open:"Open",christian:"Christian",hcc_member:"HCC Family",not_interested:"Declined",do_not_trespass:"Do not trespass"};
 function short(s){if(SHORT[s.key])return SHORT[s.key];return s.label.split(" \u2013")[0].split(" /")[0].split(" (")[0].replace("Identified as ","").replace(/^.* member$/i,"Member");}
 
 var toastT;
