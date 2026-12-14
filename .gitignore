@@ -1,0 +1,6 @@
+tools/
+test/
+NOTES.md
+node_modules/
+*.png
+__pycache__/

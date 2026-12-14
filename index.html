@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Map</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css?v=1">
+</head><body>
+<div id="lock">
+  <form id="lockform" autocomplete="on">
+    <h1>Map</h1>
+    <input id="username" name="username" autocomplete="username" value="map" hidden>
+    <input id="pw" type="password" name="password" autocomplete="current-password" placeholder="Password" required>
+    <label class="chk"><input type="checkbox" id="remember"> Remember on this device</label>
+    <button class="primary big" type="submit" id="unlockbtn">Unlock</button>
+    <div id="lockmsg" class="small"></div>
+  </form>
+</div>
+<div id="app" class="hidden">
+  <div id="topbar">
+    <button id="menubtn" class="icon" title="Menu" aria-label="Menu">&#9776;</button>
+    <div class="searchwrap"><input id="q" type="search" placeholder="Search address or street" autocomplete="off" enterkeyhint="search"><ul id="results" class="hidden"></ul></div>
+    <button id="locbtn" class="icon" title="Locate me" aria-label="Locate me">&#9737;</button>
+  </div>
+  <aside id="side">
+    <div class="sidehd"><b id="apptitle">Outreach Map</b><button id="sideclose" class="icon x" aria-label="Close">&times;</button></div>
+    <section id="summary"></section>
+    <section class="controls">
+      <div class="lbl">Show statuses</div>
+      <div id="statusFilter"></div>
+      <div class="row"><select id="area"><option value="">Village + Township</option><option value="Village">Village only</option><option value="Township">Township (outside village)</option></select></div>
+      <label class="chk"><input type="checkbox" id="flaggedOnly"> Only "verify" flagged</label>
+      <div class="row wrap">
+        <button id="csvbtn">Export CSV</button>
+        <button id="refreshbtn">Refresh data</button>
+        <button id="setupbtn">Editing setup</button>
+        <button id="lockbtn">Lock</button>
+      </div>
+      <div id="editstate" class="small"></div>
+    </section>
+    <div id="count" class="small"></div>
+    <ul id="list"></ul>
+  </aside>
+  <main id="map"></main>
+  <div id="legend"></div>
+  <aside id="sheet" class="hidden"><div class="grab"></div><button id="sheetclose" class="icon x" aria-label="Close">&times;</button><div id="detail"></div></aside>
+  <div id="modal" class="hidden"><div class="box" id="modalbox"></div></div>
+</div>
+<div id="toast" class="hidden"></div>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js?v=1"></script>
+</body></html>
