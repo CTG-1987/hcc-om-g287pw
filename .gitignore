@@ -2,5 +2,5 @@ tools/
 test/
 NOTES.md
 node_modules/
-*.png
+/*.png
 __pycache__/
