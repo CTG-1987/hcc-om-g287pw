@@ -45,13 +45,13 @@ function ghError(st,what){if(st===401)return new Error("GitHub rejected the edit
   return new Error("GitHub "+what+" failed (HTTP "+st+").");}
 
 /* ---------- state ---------- */
-var BASE=null, CFG=null, S={}, RECS={}, RES=[], RBYID={}, DEFAULT="not_contacted";
+var AREA={};var BASE=null, CFG=null, S={}, RECS={}, RES=[], RBYID={}, DEFAULT="not_contacted";
 var map, layer, markers={}, selected=null, active=new Set(), locWatch=null, locMarker=null, locCircle=null;
 var mobile=window.matchMedia("(max-width:800px)");
 function color(k){return (S[k]||{}).color||"#000";}
 function recOf(id){return RECS[id]||{status:DEFAULT,notes:[],status_history:[]};}
 function statusOf(id){return (RECS[id]&&RECS[id].status)||DEFAULT;}
-function short(s){return s.label.split(" \u2013")[0].split(" /")[0].split(" (")[0].replace("Identified as ","").replace("Hopkins Community Church ","HCC ");}
+function short(s){return s.label.split(" \u2013")[0].split(" /")[0].split(" (")[0].replace("Identified as ","").replace(/^.* member$/i,"Member");}
 
 var toastT;
 function toast(msg,kind,ms){var t=$("#toast");t.textContent=msg;t.className=kind||"";clearTimeout(toastT);if(ms!==0)toastT=setTimeout(function(){t.className="hidden";},ms||3500);}
@@ -64,7 +64,7 @@ async function unlock(pw,remember){
   try{BASE=await decryptEnv(env);}catch(e){PW=null;throw new Error("Wrong password.");}
   sessionStorage.setItem("mpw",pw);if(remember)localStorage.setItem("mpw",pw);
   CFG=BASE.statuses;DEFAULT=CFG.default;CFG.statuses.forEach(function(s){S[s.key]=s;active.add(s.key);});
-  RES=BASE.residences;RES.forEach(function(p){RBYID[p.id]=p;});
+  RES=BASE.residences;(BASE.boundaries.features||[]).forEach(function(f){AREA[f.properties.gov_type==="Village"?"Village":"Township"]=f.properties.name;});RES.forEach(function(p){RBYID[p.id]=p;});
   document.title=BASE.title||"Outreach Map";$("#apptitle").textContent=BASE.title||"Outreach Map";
   $("#lock").classList.add("hidden");$("#app").classList.remove("hidden");
   await loadToken();
@@ -139,7 +139,7 @@ function closeDetail(){$("#sheet").classList.add("hidden");$("#app").classList.r
 function showDetail(id){var p=RBYID[id],o=recOf(id),cur=o.status||DEFAULT;
   var notes=o.notes.slice().sort(function(a,b){return ((b.date||"")+(b.created_at||"")).localeCompare((a.date||"")+(a.created_at||""));});
   var lastCP=localStorage.getItem("mcp")||"";
-  $("#detail").innerHTML='<h2>'+esc(p.address)+'</h2><div class="kv">'+esc(p.city)+' '+esc(p.zip)+' \u00b7 <b>'+(p.area==="Village"?"Village of Hopkins":"Hopkins Township")+'</b></div>'+
+  $("#detail").innerHTML='<h2>'+esc(p.address)+'</h2><div class="kv">'+esc(p.city)+' '+esc(p.zip)+' \u00b7 <b>'+esc(AREA[p.area]||p.area)+'</b></div>'+
    '<div class="kv">Status: <span class="dot" style="background:'+color(cur)+'"></span> <b>'+esc((S[cur]||{}).label||cur)+'</b></div>'+
    (p.owner?'<div class="kv">Owner (public record): '+esc(p.owner)+'</div>':"")+(p.biz?'<div class="kv">Business at address: '+esc(p.biz)+'</div>':"")+
    '<div class="kv small">Parcel '+esc(p.parcel||"\u2014")+' \u00b7 class '+esc(p.pc)+' '+esc(p.pcd)+'</div>'+
